@@ -59,9 +59,27 @@ app.get("/characters", async (req, res) => {
 
 app.get("/comics", async (req, res) => {
   try {
+    let limit = 100;
+    let queries = "";
+
+    if (req.query.title) {
+      queries += "&title=" + req.query.title;
+    }
+    if (req.query.limit) {
+      limit = req.query.limit;
+      queries += "&limit=" + req.query.limit;
+    }
+    if (req.query.page) {
+      queries += "&skip=" + (req.query.page - 1) * limit;
+    }
+
     const response = await axios.get(
-      process.env.MARVEL_API_URL + "/comics?apiKey=" + process.env.API_KEY,
+      process.env.MARVEL_API_URL +
+        "/comics?apiKey=" +
+        process.env.API_KEY +
+        queries,
     );
+
     res.status(200).json(response.data);
   } catch (error) {
     res.status(500).json({ message: error.message });
