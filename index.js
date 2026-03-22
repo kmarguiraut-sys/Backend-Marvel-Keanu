@@ -128,6 +128,48 @@ app.get("/character/:characterId", async (req, res) => {
   }
 });
 
+app.post("/signup", async (req, res) => {
+  try {
+    const response = await axios.post(
+      `https://site--backend-react-keanu--zwjdy7r2ycpp.code.run/signup`,
+      {
+        email: req.body.email,
+        username: req.body.username,
+        password: req.body.password,
+        newsletter: req.body.newsletter,
+      },
+    );
+
+    return res.status(200).json(response.data);
+  } catch (error) {
+    if (error.response) {
+      return res.status(error.response.status).json(error.response.data);
+    }
+
+    return res.status(500).json({ message: error.message });
+  }
+});
+
+app.post("/login", async (req, res) => {
+  try {
+    const response = await axios.post(
+      `https://site--backend-react-keanu--zwjdy7r2ycpp.code.run/login`,
+      {
+        email: req.body.email,
+        password: req.body.password,
+      },
+    );
+
+    return res.status(200).json(response.data);
+  } catch (error) {
+    if (error.response) {
+      return res.status(error.response.status).json(error.response.data);
+    }
+
+    return res.status(500).json({ message: error.message });
+  }
+});
+
 app.all(/.*/, (req, res) => {
   return res.status(404).json("Page not found");
 });
